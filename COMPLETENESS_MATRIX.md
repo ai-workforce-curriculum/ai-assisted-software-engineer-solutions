@@ -2,20 +2,20 @@
 
 AI Workforce Curriculum · Level 20 · [learning](https://github.com/ai-workforce-curriculum/ai-assisted-software-engineer-learning) · [solutions](https://github.com/ai-workforce-curriculum/ai-assisted-software-engineer-solutions)
 
-_Generated 2026-11-08 by `aicg org completeness`._
+_Generated 2026-11-29 by `aicg org completeness`._
 
-**Overall: 0%**
+**Overall: 50%**
 
 | | Progress | Count |
 |---|---|---|
-| Learning | `░░░░░░░░░░` 0% | 0/1 modules complete |
+| Learning | `██████████` 100% | 1/1 modules complete |
 | Solutions | `░░░░░░░░░░` 0% | 0/2 exercises solved |
 
 ## Modules
 
 | Module | Status | Words | Chapters | Exercises | Quiz | Solutions |
 |---|---|---|---|---|---|---|
-| `mod-001-a-first-task-with-a-coding-agent` | 🟡 Skeleton | 2,875 | 0 | 2 | — | 0/2 |
+| `mod-001-a-first-task-with-a-coding-agent` | ✅ Complete | 3,260 | 0 | 2 | — | 0/2 |
 
 ## How this is calculated
 

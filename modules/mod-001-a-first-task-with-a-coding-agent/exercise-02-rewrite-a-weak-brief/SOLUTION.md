@@ -11,7 +11,7 @@ A strong rewrite converts a prose wish into a contract. The reference answer bel
 3. Explains the delta so the learner internalizes *why* each addition matters.
 4. Provides a rubric so the learner (or a reviewer) can grade their own rewrites.
 
-The worked example uses a representative weak brief: **"Make the login page better."** It is deliberately the kind of ticket that appears in real backlogs.
+The paired learning file supplies its own weak brief for learners to rewrite ("Make the API return better errors"); this solution instead walks through a representative alternative — **"Make the login page better."** — to illustrate the same diagnostic and rewriting steps against a different domain. It is deliberately the kind of ticket that appears in real backlogs.
 
 ---
 
@@ -126,9 +126,7 @@ Immediate fail conditions:
 
 ## 6. References
 
-- Exercise brief: `lessons/mod-001-a-first-task-with-a-coding-agent/exercises/exercise-02-rewrite-a-weak-brief.md` in the paired learning repository.
+- Exercise brief: `lessons/mod-001-a-first-task-with-a-coding-agent/exercises/exercise-02-rewrite-a-weak-brief.md` in the paired learning repository (https://github.com/ai-workforce-curriculum/ai-assisted-software-engineer-learning) — ships the specific starter brief "Make the API return better errors."
 - Module overview: `mod-001-a-first-task-with-a-coding-agent` in the learning repository — introduces the brief / run / review loop that this exercise reinforces.
 - Next module: `mod-002-writing-briefs-and-spec-driven-delegation` extends brief-writing into spec-driven delegation and context packages.
 - NIST AI Risk Management Framework (AI RMF 1.0), *Govern 1.6* and *Measure 2.7*, which frame the practice of documenting intended behavior and acceptance before running an AI system on a task: https://www.nist.gov/itl/ai-risk-management-framework
-
-<!-- needs-research: confirm whether the learning file ships a specific weak-brief example (e.g. "Ticket #482: make the login page better") or asks the learner to find one in their own backlog; the solution above assumes the brief is supplied by the learner, and models one representative example. -->

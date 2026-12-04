@@ -123,8 +123,6 @@ Immediate fail conditions:
 
 ## 6. References
 
-- Exercise brief: `lessons/mod-001-a-first-task-with-a-coding-agent/exercises/exercise-01-run-a-first-task.md` in the paired learning repository.
+- Exercise brief: `lessons/mod-001-a-first-task-with-a-coding-agent/exercises/exercise-01-run-a-first-task.md` in the paired learning repository (https://github.com/ai-workforce-curriculum/ai-assisted-software-engineer-learning) — leaves task choice to the learner (gives "good candidates" rather than a fixed task).
 - Module overview: `mod-001-a-first-task-with-a-coding-agent` in the learning repository — defines "brief / run / review" as the core loop this exercise practices.
 - NIST AI Risk Management Framework (AI RMF 1.0), *Govern* and *Measure* functions, which frame the practice of documenting and reviewing AI-produced work before acceptance: https://www.nist.gov/itl/ai-risk-management-framework
-
-<!-- needs-research: confirm whether the learning file specifies a particular example task (e.g. "add a CLI flag") versus leaving task choice open to the learner; the solution above assumes task choice is open. -->

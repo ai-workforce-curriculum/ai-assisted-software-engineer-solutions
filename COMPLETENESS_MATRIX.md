@@ -2,20 +2,27 @@
 
 AI Workforce Curriculum · Level 20 · [learning](https://github.com/ai-workforce-curriculum/ai-assisted-software-engineer-learning) · [solutions](https://github.com/ai-workforce-curriculum/ai-assisted-software-engineer-solutions)
 
-_Generated 2026-11-29 by `aicg org completeness`._
+_Generated 2026-12-06 by `aicg org completeness`._
 
-**Overall: 50%**
+**Overall: 54%**
 
 | | Progress | Count |
 |---|---|---|
-| Learning | `██████████` 100% | 1/1 modules complete |
-| Solutions | `░░░░░░░░░░` 0% | 0/2 exercises solved |
+| Learning | `██████████` 100% | 8/8 modules complete |
+| Solutions | `█░░░░░░░░░` 7% | 2/27 exercises solved |
 
 ## Modules
 
 | Module | Status | Words | Chapters | Exercises | Quiz | Solutions |
 |---|---|---|---|---|---|---|
-| `mod-001-a-first-task-with-a-coding-agent` | ✅ Complete | 3,260 | 0 | 2 | — | 0/2 |
+| `mod-001-a-first-task-with-a-coding-agent` | ✅ Complete | 8,809 | 4 | 3 | — | 2/3 |
+| `mod-002-writing-briefs-and-spec-driven-delegation` | ✅ Complete | 28,803 | 5 | 4 | — | 0/4 |
+| `mod-003-reviewing-ai-generated-code` | ✅ Complete | 34,713 | 7 | 4 | — | 0/4 |
+| `mod-004-repository-level-context` | ✅ Complete | 24,385 | 7 | 4 | — | 0/4 |
+| `mod-005-decomposing-larger-work-for-agents` | ✅ Complete | 17,992 | 6 | 3 | — | 0/3 |
+| `mod-006-running-multiple-agents` | ✅ Complete | 13,495 | 5 | 3 | — | 0/3 |
+| `mod-007-secure-use-of-coding-agents` | ✅ Complete | 18,556 | 8 | 3 | — | 0/3 |
+| `mod-008-the-keyboard-back-judgment` | ✅ Complete | 14,156 | 6 | 3 | — | 0/3 |
 
 ## How this is calculated
 

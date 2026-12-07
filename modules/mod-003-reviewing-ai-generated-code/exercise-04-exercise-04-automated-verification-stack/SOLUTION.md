@@ -39,13 +39,13 @@ Each layer must be **blocking** — a failure fails the build — and each must 
 ```yaml
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.9
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
+    rev: v6.0.0
     hooks:
       - id: check-added-large-files
       - id: check-merge-conflict
@@ -53,14 +53,12 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.11.2
+    rev: v2.4.1
     hooks:
       - id: mypy
         additional_dependencies: []
         args: [--strict, --show-error-codes]
 ```
-
-<!-- needs-research: confirm these pinned tool versions are current at time of merge; the schema and hook ids are stable across versions but the `rev` pins should be refreshed. -->
 
 The `ruff` ruleset should include at least:
 

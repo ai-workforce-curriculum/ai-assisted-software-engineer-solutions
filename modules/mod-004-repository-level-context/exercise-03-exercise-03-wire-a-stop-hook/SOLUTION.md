@@ -125,7 +125,7 @@ exit 0
 
 Two shape choices in this script matter and are worth naming:
 
-- **`exit 2`, not `exit 1`.** In the Claude Code hook protocol, a non-zero Stop-hook exit with code 2 feeds the hook's stderr back into the session so the agent can read and respond to the failure message. Other non-zero codes surface as an error but may not be fed back usefully. Use 2 when you want the agent to see the message. <!-- needs-research: confirm exit-code semantics against current docs. -->
+- **`exit 2`, not `exit 1`.** In the Claude Code hook protocol, a Stop-hook exit with code 2 is a blocking exit: Claude Code feeds the hook's stderr back into the session as the blocking reason, so the agent can read and respond to the failure message. Other non-zero codes surface as an error but are not fed back as a reason. Use 2 when you want the agent to see the message. See [Hooks → exit-code semantics](https://code.claude.com/docs/en/hooks).
 - **Scope the check to the session's own diff.** A Stop hook that runs `prettier --check` on the whole repo will fail on every unrelated existing violation and train the agent to treat the hook as noise. The fence of "only the files this session changed" keeps the signal tight.
 
 ### 2.4 Decision rationale — what this hook does, and does not, enforce
@@ -208,7 +208,7 @@ Immediate fail conditions:
 - **Overscoped checks.** "Run the whole test suite on every Stop" sounds thorough; in practice it fires on Stops where no tests could have changed, burns a minute each time, and gets disabled. Scope the check to what could actually be broken by this session.
 - **Overbroad globs.** `grep -nE 'print('` over the entire repo flags every legitimate `print_summary(` ever written. Scope to the changed files, and anchor patterns tightly.
 - **Running against the whole working tree.** A diff-aware hook catches real regressions; a tree-wide hook catches pre-existing noise and loses trust.
-- **Not using exit code 2.** Other non-zero codes may surface as errors but will not feed the message back into the session, so the agent keeps the broken behavior silently. Use exit 2 for Stop-hook blocks you want the agent to react to. <!-- needs-research: confirm exit-code semantics against current docs. -->
+- **Not using exit code 2.** Other non-zero codes surface as errors but do not feed the stderr back into the session as a blocking reason, so the agent keeps the broken behavior silently. Use exit 2 for Stop-hook blocks you want the agent to react to (see [Hooks docs](https://code.claude.com/docs/en/hooks)).
 - **Hook that depends on environment the session may not have.** If the hook assumes `pnpm` is on `PATH` but a container-based agent has only `npm`, the hook will fail-closed on legitimate stops. Prefer tools already required by the project; name the fallback.
 - **Hook that calls `claude` or spawns another agent.** This is a recipe for recursion and runaway cost. Hooks should be local shell commands only.
 - **Hook that writes to the repo without logging it.** If the hook formats files or edits code on the side, the agent's next turn sees unexplained changes. Prefer "block and ask the agent to fix" over "silently fix."
@@ -222,7 +222,7 @@ Immediate fail conditions:
 
 - Exercise brief: `lessons/mod-004-repository-level-context/exercises/exercise-03-exercise-03-wire-a-stop-hook.md` in the paired learning repository (https://github.com/ai-workforce-curriculum/ai-assisted-software-engineer-learning).
 - Module overview: `mod-004-repository-level-context` in the learning repository — hooks are introduced as the mechanical gate layer alongside `CLAUDE.md`, skills, and slash commands.
-- Official Claude Code documentation: *Hooks* (https://docs.claude.com/en/docs/claude-code/hooks) — defines the `settings.json` schema, hook events (including `Stop`), the `matcher`/`command`/`timeout` fields, and the exit-code semantics this solution assumes. <!-- needs-research: confirm exact URL slug if docs reorganize. -->
-- Official Claude Code documentation: *Settings* (https://docs.claude.com/en/docs/claude-code/settings) — explains project vs user `settings.json` scope and merging. <!-- needs-research: confirm exact URL slug if docs reorganize. -->
+- Official Claude Code documentation: *Hooks* (https://code.claude.com/docs/en/hooks) — defines the `settings.json` schema, hook events (including `Stop`), the `matcher`/`command`/`timeout` fields, and the exit-code semantics this solution assumes.
+- Official Claude Code documentation: *Settings files and precedence* (https://code.claude.com/docs/en/settings) — explains project vs user `settings.json` scope and merging.
 - Previous solution in the sequence: `mod-004-repository-level-context/exercise-02-exercise-02-encode-a-repeated-correction-as-a-skill` (same repo) — a skill guides authoring; this hook verifies a narrow mechanical slice of the result. The pair is the intended composition.
 - NIST AI Risk Management Framework (AI RMF 1.0), *Manage 2.2* and *Measure 2.7* — mechanical pre-release checks on AI system outputs; a Stop hook is a concrete per-session instance: https://www.nist.gov/itl/ai-risk-management-framework

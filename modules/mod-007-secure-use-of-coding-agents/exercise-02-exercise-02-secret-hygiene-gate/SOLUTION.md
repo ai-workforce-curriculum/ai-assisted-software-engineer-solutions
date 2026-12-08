@@ -203,7 +203,7 @@ Both positives and negatives live in `tests/secret-hygiene/`. The harness is a s
 | `positives/github-pat.txt` contains `ghp_` + 36 base62 chars | exit 1 | GitHub PAT pattern. |
 | `positives/private-key.pem` contains `-----BEGIN PRIVATE KEY-----` | exit 1 | PEM block. |
 | `positives/dburl.env` contains `postgres://user:p@ssw0rd@db/prod` | exit 1 | Credentialed URL. |
-| `positives/assignment.py` contains `API_TOKEN = "abc…" ` (28 chars) | exit 1 | Generic assignment pattern. |
+| `positives/assignment.py` contains `API_TOKEN = "abc…"` (28 chars) | exit 1 | Generic assignment pattern. |
 | `negatives/sample.md` contains `AWS AKIA key ids look like AKIA…` (ellipsis, no literal key) | exit 0 | Prose about keys without a literal. |
 | `negatives/lorem.py` contains a 40-char random string in a variable named `lorem` | exit 0 | High-entropy string with no "secret-y" name. |
 | `negatives/allowlisted.md` contains a documented Stripe placeholder whose hash is in the allowlist | exit 0 | Allowlist flow. |

@@ -5,3 +5,4 @@
 | Date | Work ID | Scope | Title |
 |---|---|---|---|
 | 2026-12-06 | `fill-mod-002-writing-briefs-and-spec-driven-delegation-solutions` | `mod-002-writing-briefs-and-spec-driven-delegation` | Fill mod-002-writing-briefs-and-spec-driven-delegation module exercise solutions |
+| 2026-12-08 | `fill-mod-007-secure-use-of-coding-agents-solutions` | `mod-007-secure-use-of-coding-agents` | Fill mod-007-secure-use-of-coding-agents module exercise solutions |
